@@ -1,3 +1,4 @@
+
 name: Build Sakura Mangas
 
 on:
@@ -32,9 +33,9 @@ jobs:
       - name: Install Android platform
         run: |
           SDKMANAGER="$(find "$ANDROID_HOME/cmdline-tools" -type f -name sdkmanager | sort -V | tail -n 1)"
-          echo "Using $SDKMANAGER"
-          yes | "$SDKMANAGER" --licenses || true
-          "$SDKMANAGER" "platforms;android-37"
+          "$SDKMANAGER" --sdk_root="$ANDROID_HOME" "platforms;android-37.0"
+          mkdir -p "$ANDROID_HOME/platforms"
+          ln -sfn android-37.0 "$ANDROID_HOME/platforms/android-37"
 
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
