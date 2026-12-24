@@ -40,6 +40,11 @@ jobs:
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
 
+      - name: Prepare EditorConfig
+        working-directory: project
+        run: |
+          touch .editorconfig
+
       - name: Fix Kotlin formatting
         working-directory: project
         run: |
@@ -60,4 +65,3 @@ jobs:
             project/src/pt/sakuramangasscaffold/build/outputs/jar/release/*.jar
             project/src/pt/sakuramangasscaffold/build/outputs/apk/release/*.apk
           if-no-files-found: error
-
