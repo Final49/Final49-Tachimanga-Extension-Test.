@@ -1,0 +1,54 @@
+name: Build Sakura Mangas
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'Sakura-Mangas-GitHub-Actions.zip'
+      - '.github/workflows/build-extension.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Extract project
+        run: |
+          mkdir project
+          unzip -o Sakura-Mangas-GitHub-Actions.zip -d project
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install Android platform
+        run: sdkmanager 'platforms;android-37'
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Build JAR
+        working-directory: project
+        run: |
+          chmod +x ./gradlew
+          ./gradlew :src:pt:sakuramangasscaffold:assembleRelease --no-daemon
+
+      - name: Upload artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: sakura-mangas-build
+          path: |
+            project/src/pt/sakuramangasscaffold/build/outputs/jar/release/*.jar
+            project/src/pt/sakuramangasscaffold/build/outputs/apk/release/*.apk
+          if-no-files-found: error
