@@ -40,6 +40,12 @@ jobs:
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
 
+      - name: Fix Kotlin formatting
+        working-directory: project
+        run: |
+          chmod +x ./gradlew
+          ./gradlew spotlessApply --no-daemon
+
       - name: Build JAR
         working-directory: project
         run: |
@@ -54,3 +60,4 @@ jobs:
             project/src/pt/sakuramangasscaffold/build/outputs/jar/release/*.jar
             project/src/pt/sakuramangasscaffold/build/outputs/apk/release/*.apk
           if-no-files-found: error
+
